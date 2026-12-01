@@ -5,7 +5,7 @@ const allowedEvents=new Set(['view','contact_download','mobile','phone','email',
 const allowedDevices=new Set(['mobile','desktop','tablet']);
 const allowedSources=new Set(['qr','unmarked']);
 const allowedDays=new Set([7,30,90,365]);
-const baseHeaders={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",'X-Robots-Tag':'noindex, nofollow'};
+const baseHeaders={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'same origion','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",'X-Robots-Tag':'noindex, nofollow'};
 function reply(body,status=200,headers={}){return new Response(body,{status,headers:{...baseHeaders,'Cache-Control':'no-store',...headers}})}
 function html(body){return reply(body,200,{'Content-Type':'text/html; charset=utf-8'})}
 function json(data,status=200){return reply(JSON.stringify(data),status,{'Content-Type':'application/json; charset=utf-8'})}
